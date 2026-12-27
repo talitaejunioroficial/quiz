@@ -317,7 +317,7 @@
      LINK DE DESTINO — colar aqui o WhatsApp/link final quando tiver.
      Ex.: "https://wa.me/55DDDNUMERO?text=..."  (vazio = botão avisa que falta ligar)
      ============================================================ */
-  var LINK_DESTINO = "";
+  var LINK_DESTINO = "https://redfy.com.br/wpp/ocasalcristaoficial";
 
   var QUESTIONS = [
     {
@@ -368,9 +368,12 @@
 
   /* Alternativas que desqualificam (pergunta 3 e pergunta 5) */
   var DESQUALIFICA = {
-    2: "No momento, não tenho disponibilidade para me dedicar",
-    4: "No momento, não tenho condições de investir"
+    2: "No momento, não tenho disponibilidade para me dedicar"
   };
+
+  /* Investimento acima de R$ 500 qualifica e vai pro WhatsApp;
+     R$ 400–500 ou sem condições recebe a mensagem de agradecimento */
+  var INVESTIMENTO_QUALIFICA = ["De R$ 2.000 a R$ 3.000", "Acima de R$ 3.000"];
 
   var LABELS = ["Vendas na internet", "Plataformas que conhece", "Disposição para aprender", "Tempo por dia", "Investimento"];
   var step = 0;
@@ -546,14 +549,23 @@
     stepLabel.textContent = "Quiz concluído";
     backBtn.classList.add("show");
 
-    var pronto = !desqualificado();
+    var investimentoBaixo = !INVESTIMENTO_QUALIFICA.some(function(o){
+      return answers[4].indexOf(o) > -1;
+    });
+    var pronto = !desqualificado() && !investimentoBaixo;
 
     var title = pronto
       ? "Você está <em>pronto(a) para começar!</em>"
       : "Ainda não é <em>o seu momento</em>";
     var text = pronto
       ? "Pelas suas respostas, você tem o perfil para ter sua estrutura montada e rodando com a gente. Chama a gente no WhatsApp que te explicamos os próximos passos."
-      : "Obrigado por responder com sinceridade. A gente entende que cada pessoa tem o seu momento — e começar sem tempo ou sem condições de investir só gera frustração. Quando a sua realidade mudar, responde o quiz de novo que a gente conversa.";
+      : investimentoBaixo
+        ? "Agradecemos muito pelo seu interesse em fazer parte da nossa mentoria!<br><br>" +
+          "Entendemos que nem sempre estamos no momento ideal para realizar determinados investimentos, e está tudo bem!<br><br>" +
+          "Nossa mentoria exige um investimento inicial, por isso, acreditamos que o melhor é você se preparar financeiramente para aproveitar essa oportunidade da melhor forma possível.<br><br>" +
+          "Continue acompanhando nosso trabalho. Será um prazer receber você em uma próxima oportunidade!<br><br>" +
+          "Desejamos muito sucesso na sua jornada. Que Deus abençoe! 🙏🏻😁"
+        : "Obrigado por responder com sinceridade. A gente entende que cada pessoa tem o seu momento — e começar sem tempo ou sem condições de investir só gera frustração. Quando a sua realidade mudar, responde o quiz de novo que a gente conversa.";
 
     var rows = QUESTIONS.map(function(_, i){
       return "<div><dt>" + LABELS[i] + "</dt><dd>" + esc(answers[i].join(", ") || "—") + "</dd></div>";
