@@ -285,7 +285,7 @@
         <h1>Sua estrutura de vendas <em>pronta e rodando</em> na internet</h1>
         <p>Ensinamos pessoas comuns a empreender na internet — do zero, com acompanhamento de verdade.</p>
         <div class="faith">“Cristãos | Deus mudou nossas vidas!”</div>
-        <div class="chips"><span>Shopee</span><span>TikTok</span><span>Kiwify</span></div>
+        <div class="chips"><span>Shopee</span><span>Mercado Livre</span><span>Amazon</span><span>TikTok Shop</span><span>Kiwify</span></div>
       </div>
     </section>
 
@@ -562,10 +562,12 @@
     var pronto = !desqualificado() && !semCondicoes && !!linkDestino;
 
     var title = pronto
-      ? "Você está <em>pronto(a) para começar!</em>"
+      ? "🚀 Você está a um passo de <em>começar!</em>"
       : "Ainda não é <em>o seu momento</em>";
     var text = pronto
-      ? "Pelas suas respostas, você tem o perfil para ter sua estrutura montada e rodando com a gente. Chama a gente no WhatsApp que te explicamos os próximos passos."
+      ? "Suas respostas mostram que você tem condições de dar o próximo passo.<br><br>" +
+        "Nossa equipe vai te explicar como funciona a montagem da sua estrutura, e tudo o que você precisa para começar.<br><br>" +
+        "Acesse o botão do WhatsApp 👇"
       : semCondicoes
         ? "Agradecemos muito pelo seu interesse em fazer parte da nossa mentoria!<br><br>" +
           "Entendemos que nem sempre estamos no momento ideal para realizar determinados investimentos, e está tudo bem!<br><br>" +
@@ -588,7 +590,6 @@
       '<div class="final-badge' + (pronto ? "" : " neutral") + '" aria-hidden="true">' + (pronto ? "✓" : "T&amp;J") + "</div>" +
       '<h2 class="q">' + title + "</h2>" +
       '<p class="hint" style="font-size:15.5px;line-height:1.6;margin-top:12px">' + text + "</p>" +
-      '<dl class="summary">' + rows + "</dl>" +
       whatsappBtn +
       '<p class="note" id="finalNote" role="status"></p>' +
       '<button type="button" class="ghost" id="copyBtn">Copiar minhas respostas</button>' +
