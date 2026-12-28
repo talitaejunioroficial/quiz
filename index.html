@@ -314,7 +314,10 @@
      LINK DE DESTINO — colar aqui o WhatsApp/link final quando tiver.
      Ex.: "https://wa.me/55DDDNUMERO?text=..."  (vazio = botão avisa que falta ligar)
      ============================================================ */
-  var LINK_DESTINO = "https://redfy.com.br/wpp/ocasalcristaoficial";
+  /* Até R$ 500 (R$ 400–500): treinamento.
+     Acima de R$ 500 (R$ 2.000–3.000 ou acima de R$ 3.000): mentoria individual. */
+  var LINK_TREINAMENTO = "https://redfy.com.br/wpp/talitaejunior";
+  var LINK_MENTORIA = "https://redfy.com.br/wpp/ocasalcristaoficial";
 
   var QUESTIONS = [
     {
@@ -368,9 +371,12 @@
     2: "No momento, não tenho disponibilidade para me dedicar"
   };
 
-  /* Investimento acima de R$ 500 qualifica e vai pro WhatsApp;
-     R$ 400–500 ou sem condições recebe a mensagem de agradecimento */
-  var INVESTIMENTO_QUALIFICA = ["De R$ 2.000 a R$ 3.000", "Acima de R$ 3.000"];
+  /* R$ 400–500 vai pro WhatsApp do treinamento; acima de R$ 500 vai
+     pro WhatsApp da mentoria individual; sem condições recebe a
+     mensagem de agradecimento, sem botão */
+  var INVESTIMENTO_TREINAMENTO = "De R$ 400 a R$ 500";
+  var INVESTIMENTO_MENTORIA = ["De R$ 2.000 a R$ 3.000", "Acima de R$ 3.000"];
+  var SEM_CONDICOES = "No momento, não tenho condições de investir";
 
   var LABELS = ["Vendas na internet", "Plataformas que conhece", "Disposição para aprender", "Tempo por dia", "Investimento"];
   var step = 0;
@@ -546,17 +552,20 @@
     stepLabel.textContent = "Quiz concluído";
     backBtn.classList.add("show");
 
-    var investimentoBaixo = !INVESTIMENTO_QUALIFICA.some(function(o){
-      return answers[4].indexOf(o) > -1;
-    });
-    var pronto = !desqualificado() && !investimentoBaixo;
+    var semCondicoes = answers[4].indexOf(SEM_CONDICOES) > -1;
+    var linkDestino = answers[4].indexOf(INVESTIMENTO_TREINAMENTO) > -1
+      ? LINK_TREINAMENTO
+      : INVESTIMENTO_MENTORIA.some(function(o){ return answers[4].indexOf(o) > -1; })
+        ? LINK_MENTORIA
+        : "";
+    var pronto = !desqualificado() && !semCondicoes && !!linkDestino;
 
     var title = pronto
       ? "Você está <em>pronto(a) para começar!</em>"
       : "Ainda não é <em>o seu momento</em>";
     var text = pronto
       ? "Pelas suas respostas, você tem o perfil para ter sua estrutura montada e rodando com a gente. Chama a gente no WhatsApp que te explicamos os próximos passos."
-      : investimentoBaixo
+      : semCondicoes
         ? "Agradecemos muito pelo seu interesse em fazer parte da nossa mentoria!<br><br>" +
           "Entendemos que nem sempre estamos no momento ideal para realizar determinados investimentos, e está tudo bem!<br><br>" +
           "Nossa mentoria exige um investimento inicial, por isso, acreditamos que o melhor é você se preparar financeiramente para aproveitar essa oportunidade da melhor forma possível.<br><br>" +
@@ -586,8 +595,8 @@
 
     var finalBtn = document.getElementById("finalBtn");
     if (finalBtn) finalBtn.addEventListener("click", function(){
-      if (LINK_DESTINO){
-        window.open(LINK_DESTINO, "_blank", "noopener");
+      if (linkDestino){
+        window.open(linkDestino, "_blank", "noopener");
       } else {
         document.getElementById("finalNote").textContent =
           "O link do WhatsApp será ligado aqui assim que vocês passarem o número.";
