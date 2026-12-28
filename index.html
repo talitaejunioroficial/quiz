@@ -559,14 +559,21 @@
         ? LINK_MENTORIA
         : "";
     var pronto = !desqualificado() && !semCondicoes && !!linkDestino;
+    var mentoria = linkDestino === LINK_MENTORIA;
 
     var title = pronto
-      ? "🚀 Você está a um passo de <em>começar!</em>"
+      ? mentoria
+        ? "Etapa concluída com <em>sucesso!</em>"
+        : "🚀 Você está a um passo de <em>começar!</em>"
       : "Ainda não é <em>o seu momento</em>";
     var text = pronto
-      ? "Suas respostas mostram que você tem condições de dar o próximo passo.<br><br>" +
-        "Nossa equipe vai te explicar como funciona a montagem da sua estrutura, e tudo o que você precisa para começar.<br><br>" +
-        "Acesse o botão do WhatsApp 👇"
+      ? mentoria
+        ? "Você respondeu às perguntas e agora pode conhecer nossa proposta de estruturação.<br><br>" +
+          "Vamos te apresentar como funciona todo o processo, o que será montado para você e como poderá começar a trabalhar com vendas pela internet.<br><br>" +
+          "Nossa equipe vai te explicar como funciona, acesse o botão do WhatsApp! 👇"
+        : "Suas respostas mostram que você tem condições de dar o próximo passo.<br><br>" +
+          "Nossa equipe vai te explicar como funciona a montagem da sua estrutura, e tudo o que você precisa para começar.<br><br>" +
+          "Acesse o botão do WhatsApp 👇"
       : semCondicoes
         ? "Agradecemos muito pelo seu interesse em fazer parte da nossa mentoria!<br><br>" +
           "Entendemos que nem sempre estamos no momento ideal para realizar determinados investimentos, e está tudo bem!<br><br>" +
